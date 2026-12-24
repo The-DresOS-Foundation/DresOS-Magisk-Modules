@@ -10,7 +10,7 @@ Part of the [DresOS Android Defensive Security System](https://github.com/The-Dr
 
 Replaces Android System WebView with [DresOS WebView](https://github.com/The-DresOS-Foundation/DresOS-WebView), our own webview to complement the module.
 
-[Download latest release](https://github.com/The-DresOS-Foundation/DresOS-Magisk-Modules/releases/tag/webview-v2.3.2)
+[Download latest release](https://github.com/The-DresOS-Foundation/DresOS-Magisk-Modules/releases/tag/webview-v2.3.4)
 
 |  |  |
 | --- | --- |
@@ -20,13 +20,13 @@ Replaces Android System WebView with [DresOS WebView](https://github.com/The-Dre
 | ABI | arm64 runs DresOS WebView, armeabi-v7a runs AOSmium by AXP.OS as the backup engine |
 | Root | Magisk 29.0+ |
 
-See [webview/README.md](https://github.com/The-DresOS-Foundation/DresOS-Magisk-Modules/tree/main/webview) for details.
+See [webview/README.md](webview/README.md) for details.
 
 ### microG (`dresosmicrog`)
 
 Universal systemless microG suite and drop in replacement for Google Play Services. Ships the officially signed microG GmsCore, Companion (FakeStore) and GsfProxy as privileged system apps, plus Aurora Store along with Aurora Services. It is a pure file overlay with no Zygisk payload and no Xposed, so it cannot bootloop the device and coexists cleanly with the DresOS WebView module. The only boot scripts it carries are a watchdog that disables this module alone if a boot never completes. Signature spoofing is provided by the ROM: because the microG APKs carry the official microG key, any ROM that supports microG signature spoofing activates it automatically.
 
-[Download latest release](https://github.com/The-DresOS-Foundation/DresOS-Magisk-Modules/releases/download/microg-v3.1.4/DresOS-microG-v3_1_4.zip)
+[Download latest release](https://github.com/The-DresOS-Foundation/DresOS-Magisk-Modules/releases/tag/microg-v3.2.0)
 
 |  |  |
 | --- | --- |
