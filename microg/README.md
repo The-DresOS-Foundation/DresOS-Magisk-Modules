@@ -13,8 +13,8 @@ names, which is what lets it install on stock firmware.
 
 ## What is inside
 
-- microG GmsCore 0.3.15.250932, versionCode 250932030 (official, key 9bd06727...)
-- microG Companion 0.3.15.40226, versionCode 84022630 (official)
+- microG GmsCore, the latest officially signed build (key 9bd06727...), refreshed automatically
+- microG Companion, the matching officially signed build, refreshed automatically
 - GsfProxy (official microG key)
 - Aurora Store (optional, when available)
 - Aurora Services (optional, when available)
@@ -67,10 +67,11 @@ On Android 15 and below, add it with LSPosed and FakeGApps:
 3. Install the FakeGApps APK, open LSPosed, enable FakeGApps, and reboot.
 4. In microG Settings, Self-Check, confirm "System spoofs signature" is green.
 
-On Android 16 this path does not work yet: FakeGApps currently caps at Android 15,
-and the services.jar patchers (Haruka, Haystack, NanoDroid) fail on 16. Until that
-lands, the only way to get full microG on stock Android 16 is a ROM with built in
-microG spoofing (LineageOS for microG, e/OS, CalyxOS, iodeOS, DivestOS).
+On Android 16 and 17 this path does not work yet: FakeGApps currently caps at
+Android 15, and the services.jar patchers (Haruka, Haystack, NanoDroid) fail on 16
+and later. Until that lands, the only way to get full microG on stock Android 16 or
+17 is a ROM with built in microG spoofing (LineageOS for microG, e/OS, CalyxOS,
+iodeOS, DivestOS).
 
 This module deliberately bundles no spoofing layer of its own: an earlier version
 did and it bootlooped devices, so spoofing is left to LSPosed/FakeGApps or the
@@ -106,13 +107,26 @@ nothing.
 
 ## Uninstall
 
-Remove the module in the Magisk app and reboot. The module only overlaid
-files and masked the Google packages with reversible markers, so removal is
-clean and any masked stock Google apps come back.
+On a ROM that spoofs the microG signature, removal is clean: remove the module
+in the Magisk app and reboot, and any masked stock Google apps come back.
+
+On a stock ROM it is not automatic. microG took over the Google package names
+with the microG signing key, so once you remove the module and the stock, Google
+signed Play Services returns, its signature no longer matches what Android
+recorded for that package, and some firmware stops on the next boot. The module
+clears the package manager cache before the first scan after removal to help the
+device settle, which is enough on most stock devices, but it cannot be guaranteed
+on every one, because Android stores that signature in the data partition where a
+module cannot safely rewrite it.
+
+If a device does not boot after removal, do not factory reset. Reinstall this same
+module and the device boots again, because microG once more matches the signature
+Android recorded. From there, open an issue with your device and ROM and we will
+walk through the clean removal for it.
 
 ## Compatibility
 
-- Any Android 8.0 through 16 device with Magisk 24 or newer.
+- Any Android 8.0 through 17 device with Magisk 24 or newer; Android 17 needs Magisk 31.0 or newer.
 - arm64-v8a, armeabi-v7a, x86_64, x86 (the microG APK is multi ABI).
 - Coexists with the DresOS AOSmium WebView module.
 - Refuses to install on GrapheneOS. Where Google Play Services exists it

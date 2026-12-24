@@ -21,13 +21,13 @@ ui_print "  Magisk version code: $MAGISK_VER_CODE"
 API_LEVEL=$(getprop ro.build.version.sdk)
 ANDROID_REL=$(getprop ro.build.version.release)
 ui_print "  Android version: $ANDROID_REL (API $API_LEVEL)"
-TESTED_MAX_API=36
+TESTED_MAX_API=37
 if [ "$API_LEVEL" -lt 29 ]; then
     ui_print "! Android 10 (API 29) or newer is required."
     abort "! Aborting install."
 fi
 if [ "$API_LEVEL" -gt "$TESTED_MAX_API" ]; then
-    ui_print "! Untested on API $API_LEVEL (tested up to API $TESTED_MAX_API, Android 16)."
+    ui_print "! Untested on API $API_LEVEL (tested up to API $TESTED_MAX_API, Android 17)."
     ui_print "! Proceeding anyway. If WebView does not activate, report it at"
     ui_print "! github.com/The-DresOS-Foundation/DresOS-Magisk-Modules"
 fi

@@ -120,7 +120,7 @@ regen_allowlist
 
 rm -rf "$BUILD" "$ZIPNAME"
 mkdir -p "$BUILD"
-cp -a module.prop customize.sh action.sh post-fs-data.sh service.sh \
+cp -a module.prop customize.sh action.sh post-fs-data.sh service.sh uninstall.sh \
       update.json README.md CHANGELOG.md "$BUILD"/
 cp -a META-INF common system "$BUILD"/
 mkdir -p "$BUILD/system/product/priv-app/GmsCore" \

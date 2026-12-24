@@ -75,6 +75,9 @@
         <permission name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"/>
         <permission name="android.permission.ACCESS_ADSERVICES_TOPICS"/>
         <permission name="android.permission.DUMP"/>
+    
+        <permission name="android.permission.ACTIVITY_RECOGNITION"/>
+        <permission name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"/>
     </privapp-permissions>
     <privapp-permissions package="com.android.vending">
         <permission name="android.permission.ACCESS_COARSE_LOCATION"/>

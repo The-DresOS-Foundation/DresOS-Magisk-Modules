@@ -1,3 +1,11 @@
+## v3.2.0
+
+- Added a safe removal path for the uninstall bootloop some users hit on stock ROMs. When microG takes over the Google package names it does so with the microG signing key, so after you remove the module and the stock, Google signed Play Services comes back, the signature no longer matches what Android recorded for that package and some firmware stops booting. The module now ships an uninstall script that clears the package manager parse cache before the first boot scan after removal, which lets most devices settle onto the returning stock apps cleanly, and it repeats the clear once more on the following boot.
+- The Magisk Action screen now explains removal honestly per device. On a spoofing ROM it says removal is clean; on a stock ROM it warns that the signature swap can block the next boot, and it gives the recovery that actually works: reinstall this same module so microG matches the recorded signature again and the device boots, rather than factory resetting.
+- Documented the same in the README, replacing the old claim that removal is always clean.
+- Marked Android 17 (API 37) supported. The module is magic mount only with no Zygisk and its permission lists use only long stable permissions, so it mounts and runs on 17 unchanged. Android 17 devices need Magisk 31.0 or newer, which is where Magisk added API 37 support.
+- The microG core (GmsCore, Companion, GsfProxy) is unchanged and already current through the weekly automatic refresh. Aurora Store and Aurora Services stay pinned and are updated by hand after the signing key is checked.
+
 ## v3.1.9
 
 - Automatic refresh of the bundled apps: com.android.vending 84022634 to 84022636, com.google.android.gms 252432034 to 252432036.

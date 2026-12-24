@@ -17,7 +17,7 @@ IzzyOnDroid to accept, so it is not listed there.
 
 ## What it does
 
-1. Validates the host: Magisk 29.0 or newer, Android 10 through 16, arm64 or
+1. Validates the host: Magisk 29.0 or newer, Android 10 through 17, arm64 or
    armeabi-v7a. Aborts cleanly on every other ABI and on devices that ship
    WebView as an APEX.
 

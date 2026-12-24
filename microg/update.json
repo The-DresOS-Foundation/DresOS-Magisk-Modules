@@ -1,6 +1,6 @@
 {
-    "version": "v3.1.9",
-    "versionCode": 30109,
-    "zipUrl": "https://github.com/The-DresOS-Foundation/DresOS-Magisk-Modules/releases/download/microg-v3.1.9/DresOS-microG-v3_1_9.zip",
+    "version": "v3.2.0",
+    "versionCode": 30200,
+    "zipUrl": "https://github.com/The-DresOS-Foundation/DresOS-Magisk-Modules/releases/download/microg-v3.2.0/DresOS-microG-v3_2_0.zip",
     "changelog": "https://raw.githubusercontent.com/The-DresOS-Foundation/DresOS-Magisk-Modules/main/microg/CHANGELOG.md"
 }

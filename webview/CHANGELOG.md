@@ -1,3 +1,11 @@
+## v2.3.4
+
+- Marks the module Android 17 (API 37) ready. The install check now treats API 37 as tested instead of warning on it, and the host validation and documentation read Android 10 through 17. Nothing else changed. The module still ships the known good Chromium 145 engine on arm64 and AOSmium on 32 bit, with the same overlays, activation flow and bootloop sentinel as v2.3.2.
+
+## v2.3.3
+
+- Strips a stale higher version engine on activation so the bundled engine wins. If a newer versionCode copy of the WebView package was already present on the device, the system would keep choosing it over the one the module installs, so activation now clears that leftover first.
+
 ## v2.3.2
 
 - Rolled the arm64 engine back to the Chromium 145 build, the one this module shipped through v2.2.x. The Cromite 148 engine introduced in v2.3.0 crashes the renderer on real pages. It was compiled with the dangling pointer check left on and set to fatal, which release Chromium ships disabled, so a page that loads fine everywhere else aborts its render process the moment that check trips. Until the 148 engine is rebuilt with that check off, the known good 145 engine goes back in.

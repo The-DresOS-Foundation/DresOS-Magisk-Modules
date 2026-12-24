@@ -50,6 +50,24 @@ else
 fi
 echo
 
+echo "Removing this module safely:"
+if pm dump com.google.android.gms 2>/dev/null | grep -qi 'fake_package_signature'; then
+    echo "  This ROM spoofs the microG signature, so removal is clean."
+    echo "  Remove the module in Magisk and reboot."
+else
+    echo "  Stock ROM: microG took over the Google package names with a"
+    echo "  different signing key than Google's. Removing microG lets the"
+    echo "  stock, Google signed apps return, and the mismatch with what the"
+    echo "  system recorded can stop the next boot on some firmware."
+    echo "  Remove the module in Magisk and reboot. This module clears the"
+    echo "  package manager cache before the first scan to help it settle."
+    echo "  If the device will not boot after removal, do not factory reset."
+    echo "  Reinstall this same module to make it boot again, because microG"
+    echo "  then matches the recorded signature, and open an issue for the"
+    echo "  clean removal steps for your device."
+fi
+echo
+
 echo "Coexisting modules:"
 for d in /data/adb/modules/*/; do
     [ -f "$d/module.prop" ] || continue
