@@ -1,3 +1,7 @@
+## v3.2.1
+
+- Automatic refresh of the bundled apps: com.android.vending 84022636 to 85222538, com.google.android.gms 252432036 to 252432038.
+
 ## v3.2.0
 
 - Added a safe removal path for the uninstall bootloop some users hit on stock ROMs. When microG takes over the Google package names it does so with the microG signing key, so after you remove the module and the stock, Google signed Play Services comes back, the signature no longer matches what Android recorded for that package and some firmware stops booting. The module now ships an uninstall script that clears the package manager parse cache before the first boot scan after removal, which lets most devices settle onto the returning stock apps cleanly, and it repeats the clear once more on the following boot.
